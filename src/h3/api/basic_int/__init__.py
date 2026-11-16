@@ -415,12 +415,26 @@ def child_pos_to_cell(parent, res_child, child_pos):
     res_child : int
         Child cell resolution
     child_pos : int
-        Integer position of child cell, releative to parent.
+        Integer position of the child cell relative to its parent.
 
 
     Returns
     -------
     H3Cell
+
+    Notes
+    -----
+    Python takes the parent, child resolution, and child position in that
+    order. The C function ``childPosToCell`` takes the child position first,
+    then the parent and child resolution, followed by an output pointer.
+    Use keyword arguments when porting a call from C to Python.
+
+    Examples
+    --------
+    >>> import h3
+    >>> parent = h3.cell_to_parent("88283080ddfffff", 7)
+    >>> h3.child_pos_to_cell(parent=parent, res_child=8, child_pos=6)
+    '88283080ddfffff'
     """
     parent = _in_scalar(parent)
     child = _cy.child_pos_to_cell(parent, res_child, child_pos)
