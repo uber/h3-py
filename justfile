@@ -50,8 +50,8 @@ ci-test:
     uv run pytest tests/test_lib --cov=h3 --cov=tests/test_lib --cov-fail-under=100
 
 ci-test-cython:
-    uv run --with cython --with setuptools cythonize tests/test_cython/cython_example.pyx
-    uv run pytest tests/test_cython --cov=tests/test_cython
+    uv run --with cython --with setuptools cythonize -i tests/test_cython/cython_example.pyx
+    uv run pytest tests/test_cython --cov=tests/test_cython --cov-fail-under=100
 
 lint:
     uvx ruff check
