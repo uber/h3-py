@@ -1,19 +1,19 @@
 import numpy as np
+import pytest
 
 # Avoid checking for import-error here because cython_example may not have
 # been compiled yet.
 try:
     from .cython_example import latlng_to_cell_vect  # pylint: disable=import-error
-except ImportError:
+except ImportError:  # pragma: no cover
     latlng_to_cell_vect = None
 
 np.random.seed(0)
 
 
 def test_cython_api():
-    if latlng_to_cell_vect is None:
-        print('Not running Cython test because cython example was not compiled')
-        return
+    if latlng_to_cell_vect is None:  # pragma: no cover
+        pytest.skip('cython_example was not compiled')
 
     N = 100000
 

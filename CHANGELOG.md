@@ -19,6 +19,7 @@ avoid adding features or APIs which do not map onto the
 - Support `unit='rads'` in `average_hexagon_area` and `average_hexagon_edge_length` (#509)
 - Add `container` option to `h3shape_to_geo` (#495)
 - Speed up scalar functions in the `int` APIs by skipping the identity output wrapper (#504)
+- Fix the Cython API: install the internal headers `h3lib.pxd` needs, and actually compile and run the Cython test in CI (#396)
 
 ## [4.5.1] - 2026-11-13
 

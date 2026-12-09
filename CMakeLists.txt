@@ -54,3 +54,13 @@ install(
         "${CMAKE_CURRENT_BINARY_DIR}/src/h3lib/src/h3lib/include/h3api.h"
     DESTINATION
         ${SKBUILD_PROJECT_NAME}/_cy)
+
+# h3lib.pxd also includes the internal cellsToMultiPoly.h (and the headers
+# it includes), so downstream Cython code that cimports h3._cy needs them too
+install(
+    FILES
+        src/h3lib/src/h3lib/include/cellsToMultiPoly.h
+        src/h3lib/src/h3lib/include/alloc.h
+        src/h3lib/src/h3lib/include/mathExtensions.h
+    DESTINATION
+        ${SKBUILD_PROJECT_NAME}/_cy)
