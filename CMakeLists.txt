@@ -24,7 +24,7 @@ find_package(
 
 # Avoid building tooling we won't need for release
 # See all options with `cmake -LA` in an `h3/build` directory,
-# or at https://h3geo.org/docs/next/core-library/compilation-options/
+# or at https://h3geo.org/docs/core-library/compilation-options/
 macro(turn_off option_name)
     set(${option_name} OFF CACHE BOOL "" FORCE)
 endmacro()
