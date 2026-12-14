@@ -52,6 +52,18 @@ def test_bad_subclass():
         h3.h3shape_to_cells_experimental(shoop, res=9)
 
 
+def test_numpy_polygon_loops():
+    np = pytest.importorskip('numpy')
+    outer = [(0, 0), (0, 4), (4, 4), (4, 0)]
+    hole = [(1, 1), (1, 2), (2, 1)]
+    poly = h3.LatLngPoly(np.array(outer), np.array(hole + [hole[0]]))
+    expected = h3.LatLngPoly(outer, hole)
+
+    assert poly.__geo_interface__ == expected.__geo_interface__
+    assert poly.loopcode == expected.loopcode
+    assert set(h3.polygon_to_cells(poly, 4)) == set(h3.polygon_to_cells(expected, 4))
+
+
 def test_closed_loop_with_too_few_points():
     # a closed loop of 3 points only has 2 distinct points once the
     # repeated closing point is removed
