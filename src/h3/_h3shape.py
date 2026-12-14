@@ -280,7 +280,7 @@ def _open_ring(ll1):
     """
     Idempotent
     """
-    if ll1 and (ll1[0] == ll1[-1]):
+    if len(ll1) and tuple(ll1[0]) == tuple(ll1[-1]):
         ll1 = ll1[:-1]
 
     return ll1
