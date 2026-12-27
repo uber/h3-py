@@ -333,6 +333,43 @@ def test_geo_to_h3shape_empty_polygon():
     assert h3.geo_to_cells(geo, 9) == []
 
 
+def test_empty_polygon_geo_interface_roundtrip():
+    geo = {'type': 'Polygon', 'coordinates': ()}
+    shape = h3.geo_to_h3shape(geo)
+
+    assert shape.__geo_interface__ == geo
+    assert h3.LatLngPoly([]).__geo_interface__ == geo
+
+    hole = [(0, 0), (0, 1), (1, 0)]
+    assert h3.LatLngPoly([], hole).__geo_interface__ == geo
+    assert h3.h3shape_to_geo(shape, container='MultiPolygon') == {
+        'type': 'MultiPolygon',
+        'coordinates': (),
+    }
+
+
+def test_empty_multipolygon_geo_interface_roundtrip():
+    geo = {'type': 'MultiPolygon', 'coordinates': ()}
+    empty = h3.LatLngPoly([])
+    poly = h3.LatLngPoly([(0, 0), (0, 1), (1, 1)])
+
+    assert h3.geo_to_h3shape(geo).__geo_interface__ == geo
+    assert h3.LatLngMultiPoly().__geo_interface__ == geo
+    assert h3.LatLngMultiPoly(empty).__geo_interface__ == geo
+    assert (
+        h3.LatLngMultiPoly(empty, poly).__geo_interface__
+        == h3.LatLngMultiPoly(poly).__geo_interface__
+    )
+
+
+def test_empty_hole_geo_interface():
+    outer = [(0, 0), (0, 2), (2, 2), (2, 0)]
+    shape = h3.LatLngPoly(outer, [])
+
+    assert shape.__geo_interface__ == h3.LatLngPoly(outer).__geo_interface__
+    assert len(shape.__geo_interface__['coordinates']) == 1
+
+
 def test_polyfill_down_under():
     sydney = [
         (-33.8556, 151.1979),
