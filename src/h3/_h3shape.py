@@ -189,8 +189,9 @@ LL3: list of LL2s (i.e., several polygons with holes)
 
 def _mpoly_to_LL3(mpoly):
     ll3 = tuple(
-        _polygon_to_LL2(poly)
+        ll2
         for poly in mpoly
+        if (ll2 := _polygon_to_LL2(poly))
     )
 
     return ll3
@@ -208,7 +209,9 @@ def _LL3_to_mpoly(ll3):
 
 
 def _polygon_to_LL2(poly):
-    ll2 = [poly.outer] + list(poly.holes)
+    if not poly.outer:
+        return ()
+    ll2 = [poly.outer] + [hole for hole in poly.holes if hole]
     ll2 = tuple(
         _close_ring(_swap_latlng(ll1))
         for ll1 in ll2
@@ -354,7 +357,11 @@ def h3shape_to_geo(h3shape, container='auto'):
     if container == 'MultiPolygon' and base_geo['type'] == 'Polygon':
         return {
             'type': 'MultiPolygon',
-            'coordinates': (base_geo['coordinates'],)
+            'coordinates': (
+                (base_geo['coordinates'],)
+                if base_geo['coordinates']
+                else ()
+            ),
         }
 
     if container == 'Feature':
