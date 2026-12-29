@@ -217,23 +217,15 @@ def _polygon_to_LL2(poly):
     return ll2
 
 
-def _remove_z(ll1):
-    ll1 = [(a, b) for a, b, *z in ll1]
-    return ll1
-
-
 def _LL2_to_polygon(ll2):
     if len(ll2) == 0:
         # empty GeoJSON Polygon, like `shapely.Polygon().__geo_interface__`
         return LatLngPoly([])
 
+    # Swap lng/lat and discard extra dimensions in a single pass,
+    # without retaining two complete copies of the coordinates.
     ll2 = [
-        _remove_z(ll1)
-        for ll1 in ll2
-    ]
-
-    ll2 = [
-        _swap_latlng(ll1)
+        tuple((b, a) for a, b, *_ in ll1)
         for ll1 in ll2
     ]
     h3poly = LatLngPoly(*ll2)
