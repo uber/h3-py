@@ -19,6 +19,7 @@ avoid adding features or APIs which do not map onto the
 - Support `unit='rads'` in `average_hexagon_area` and `average_hexagon_edge_length` (#509)
 - Add `container` option to `h3shape_to_geo` (#495)
 - Speed up scalar functions in the `int` APIs by skipping the identity output wrapper (#504)
+- Copy `LatLngPoly` hole loops on construction, so later mutation of the caller's list does not mutate the polygon
 
 ## [4.5.1] - 2026-11-13
 
