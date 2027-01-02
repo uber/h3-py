@@ -64,7 +64,7 @@ class LatLngPoly(H3Shape):
 
         self.outer = tuple(_open_ring(outer))
         self.holes = tuple(
-            _open_ring(hole)
+            tuple(_open_ring(hole))
             for hole in holes
         )
 

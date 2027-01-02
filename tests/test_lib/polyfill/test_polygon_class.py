@@ -63,3 +63,19 @@ def test_closed_loop_with_too_few_points():
 
     with pytest.raises(ValueError, match='at least 3 points'):
         h3.LatLngPoly(outer, [a, b, a])
+
+
+def test_holes_are_copied():
+    outer = [(37.68, -122.54), (37.68, -122.34), (37.82, -122.34)]
+    hole = [(37.76, -122.51), (37.76, -122.44), (37.81, -122.51)]
+    poly = h3.LatLngPoly(outer, hole)
+
+    # Mutating the caller's lists after construction must not mutate
+    # the polygon; this already held for the outer loop, but not holes.
+    outer.append((37.82, -122.54))
+    hole.append((37.81, -122.44))
+
+    assert len(poly.outer) == 3
+    assert poly.holes == (
+        ((37.76, -122.51), (37.76, -122.44), (37.81, -122.51)),
+    )
